@@ -1,175 +1,326 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Dussehra! ✨</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    <title>Hey Aanvi ❤️</title>
 
-        body {
-            background: linear-gradient(135deg, #ff9933, #ffffff, #138808);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            padding: 20px;
-        }
+    <link rel="stylesheet" href="style.css">
 
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            text-align: center;
-            max-width: 400px;
-            width: 100%;
-            border: 3px solid #ff9933;
-            position: relative;
-        }
-
-        h1 {
-            color: #d35400;
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-        }
-
-        p {
-            color: #333;
-            font-size: 1.1rem;
-            line-height: 1.5;
-            margin-bottom: 25px;
-        }
-
-        .btn-container {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            position: relative;
-            height: 70px;
-            align-items: center;
-        }
-
-        button {
-            padding: 12px 25px;
-            font-size: 1rem;
-            font-weight: bold;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-
-        #yesBtn {
-            background-color: #27ae60;
-            color: white;
-            transition: transform 0.1s ease;
-            z-index: 5;
-        }
-
-        #yesBtn:hover {
-            transform: scale(1.1);
-            background-color: #219653;
-        }
-
-        #noBtn {
-            background-color: #c0392b;
-            color: white;
-            position: absolute;
-            transition: all 0.15s ease-out;
-            z-index: 10;
-            white-space: nowrap;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .qr-container img {
-            max-width: 220px;
-            width: 100%;
-            border: 5px solid #fff;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-            border-radius: 10px;
-            margin: 15px 0;
-        }
-
-        .upi-id {
-            background: #f1f2f6;
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-family: monospace;
-            font-weight: bold;
-            color: #2c3e50;
-            display: inline-block;
-            margin-top: 10px;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div id="trapScreen" class="card">
-        <h1>🏹 Happy Dussehra! ✨</h1>
-        <p>Asura Ravana has been defeated! 🌟 But wait... rules are rules. You cannot claim your festive sweets without sending the mandatory <strong>Shubh Shagun</strong> (festive money). <br><br>Are you sending the Shagun right now?</p>
-        
-        <div class="btn-container" id="container">
-            <button id="yesBtn" onclick="showQR()">Yes, absolutely! ❤️</button>
-            <button id="noBtn">No, I am broke 😢</button>
-        </div>
-    </div>
 
-    <div id="qrScreen" class="card hidden">
-        <h1>🎉 Smart Choice! 🎉</h1>
-        <p>Victory of good over evil! Traditions have been successfully saved. Scan the QR code below to transfer the Shagun.</p>
-        
-        <div class="qr-container">
-            <img src="qr-code.png" alt="UPI QR Code">
-        </div>
-        
-        <div>
-            <span class="upi-id">yourname@upi</span>
-        </div>
-        <p style="margin-top: 20px; font-size: 0.9rem; color: #7f8c8d;">May your pockets always be full! Happy Dussehra! 🏹✨</p>
-    </div>
+<body>
+
+    <div class="background-glow"></div>
+    <div class="particles" id="particles"></div>
+
+    <main class="container">
+
+        <!-- FIRST SCREEN -->
+
+        <section id="intro1" class="screen active">
+
+            <div class="small-text">A LITTLE SOMETHING FOR YOU</div>
+
+            <div class="intro-heart">♡</div>
+
+            <h1>Hey, Aanvi.</h1>
+
+            <div class="line"></div>
+
+            <p class="subtitle">
+                I have something to tell you...
+            </p>
+
+            <button class="nextBtn" onclick="nextScreen('intro2')">
+                Tap to continue <span>→</span>
+            </button>
+
+        </section>
+
+
+        <!-- SECOND SCREEN -->
+
+        <section id="intro2" class="screen">
+
+            <div class="small-text">SOMETHING I'VE BEEN THINKING ABOUT</div>
+
+            <div class="intro-heart">♡</div>
+
+            <h1>We've known each other for a long time...</h1>
+
+            <div class="line"></div>
+
+            <p class="subtitle">
+                And I guess there's something I've wanted to ask you.
+            </p>
+
+            <button class="nextBtn" onclick="nextScreen('question')">
+                Tap to continue <span>→</span>
+            </button>
+
+        </section>
+
+
+        <!-- QUESTION SCREEN -->
+
+        <section id="question" class="screen">
+
+            <div class="heart">♡</div>
+
+            <div class="small-text">SO HERE GOES NOTHING</div>
+
+            <h1>Will you go out on a date with me?</h1>
+
+            <p class="subtitle">
+                I'd really love to spend some time with you.
+            </p>
+
+            <div class="yes-container">
+
+                <button id="yesBtn">
+                    Yes, absolutely! ❤️
+                </button>
+
+            </div>
+
+            <div class="no-section">
+
+                <p class="no-hint">Or perhaps...</p>
+
+                <div id="noZone">
+
+                    <button id="noBtn">
+                        No, sorry
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button id="declineBtn">
+                I genuinely mean no
+            </button>
+
+        </section>
+
+
+        <!-- CELEBRATION SCREEN -->
+
+        <section id="celebration" class="screen">
+
+            <div class="celebration-heart">❤️</div>
+
+            <div class="small-text">BEST ANSWER EVER</div>
+
+            <h1>Thank you, Aanvi!</h1>
+
+            <p class="subtitle">
+                I'm really glad you said yes.
+            </p>
+
+            <div class="line"></div>
+
+            <p class="final-message">
+                Here's to making some beautiful memories together. ✨
+            </p>
+
+            <div class="floating-heart">♡</div>
+
+        </section>
+
+
+        <!-- DECLINED SCREEN -->
+
+        <section id="declined" class="screen">
+
+            <div class="heart">♡</div>
+
+            <h1>Thank you for being honest.</h1>
+
+            <p class="subtitle">
+                No worries at all. I hope we can still be friends. ❤️
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <div id="confetti"></div>
+
 
     <script>
-        const noBtn = document.getElementById('noBtn');
-        const trapScreen = document.getElementById('trapScreen');
-        const qrScreen = document.getElementById('qrScreen');
-        const container = document.getElementById('container');
 
-        noBtn.addEventListener('mouseover', () => {
-            moveButton();
-        });
+        // SCREEN TRANSITIONS
 
-        noBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault(); 
-            moveButton();
-        });
+        function nextScreen(screenId) {
 
-        function moveButton() {
-            const containerRect = container.getBoundingClientRect();
-            const btnRect = noBtn.getBoundingClientRect();
+            document.querySelectorAll(".screen").forEach(screen => {
+                screen.classList.remove("active");
+            });
 
-            const maxX = containerRect.width - btnRect.width;
-            const maxY = 150; // Dynamic height shift range
+            document.getElementById(screenId).classList.add("active");
 
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY) - 50; 
-
-            noBtn.style.left = randomX + 'px';
-            noBtn.style.top = randomY + 'px';
         }
 
-        function showQR() {
-            trapScreen.classList.add('hidden');
-            qrScreen.classList.remove('hidden');
+
+        // NO BUTTON MOVEMENT
+
+        const noBtn = document.getElementById("noBtn");
+        const noZone = document.getElementById("noZone");
+        const yesBtn = document.getElementById("yesBtn");
+
+        const noMessages = [
+            "DON'T YOU DARE 😭",
+            "PLEASE RECONSIDER",
+            "ARE YOU SURE??",
+            "THINK AGAIN 💀",
+            "WRONG BUTTON",
+            "GIVE ME A CHANCE",
+            "NOT THIS ONE",
+            "PLEASEEEE 😭",
+            "WAIT WAIT WAIT",
+            "YOU SURE ABOUT THAT?",
+            "I'M BEGGING YOU",
+            "NOOOOO"
+        ];
+
+        let messageIndex = 0;
+        let yesScale = 1;
+
+        function moveNoButton() {
+
+            const maxX = noZone.clientWidth - noBtn.offsetWidth;
+            const maxY = noZone.clientHeight - noBtn.offsetHeight;
+
+            const randomX = Math.random() * Math.max(0, maxX);
+            const randomY = Math.random() * Math.max(0, maxY);
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+
+            messageIndex = Math.floor(Math.random() * noMessages.length);
+
+            noBtn.innerText = noMessages[messageIndex];
+
+            // YES BUTTON GETS BIGGER
+
+            yesScale = Math.min(yesScale + 0.06, 1.4);
+
+            yesBtn.style.transform = `scale(${yesScale})`;
+
         }
+
+        noBtn.addEventListener("mouseenter", moveNoButton);
+
+        noBtn.addEventListener("touchstart", function(event) {
+
+            event.preventDefault();
+            moveNoButton();
+
+        }, { passive: false });
+
+
+        // YES BUTTON
+
+        yesBtn.addEventListener("click", function() {
+
+            nextScreen("celebration");
+
+            createConfetti();
+
+        });
+
+
+        // GENUINE NO OPTION
+
+        document.getElementById("declineBtn").addEventListener("click", function() {
+
+            nextScreen("declined");
+
+        });
+
+
+        // CONFETTI
+
+        function createConfetti() {
+
+            const container = document.getElementById("confetti");
+
+            const colors = [
+                "#ff8fab",
+                "#ffc2d1",
+                "#ffffff",
+                "#ff4d6d",
+                "#ffd6e0",
+                "#f9c74f"
+            ];
+
+            for (let i = 0; i < 180; i++) {
+
+                const piece = document.createElement("div");
+
+                piece.classList.add("confetti-piece");
+
+                piece.style.left = Math.random() * 100 + "vw";
+
+                piece.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                piece.style.animationDuration =
+                    (Math.random() * 3 + 2) + "s";
+
+                piece.style.animationDelay =
+                    Math.random() * 1.5 + "s";
+
+                piece.style.transform =
+                    `rotate(${Math.random() * 360}deg)`;
+
+                container.appendChild(piece);
+
+                setTimeout(() => {
+                    piece.remove();
+                }, 6500);
+
+            }
+
+        }
+
+
+        // FLOATING BACKGROUND PARTICLES
+
+        function createParticles() {
+
+            const container = document.getElementById("particles");
+
+            for (let i = 0; i < 40; i++) {
+
+                const particle = document.createElement("span");
+
+                particle.classList.add("particle");
+
+                particle.style.left = Math.random() * 100 + "%";
+
+                particle.style.animationDuration =
+                    (Math.random() * 10 + 8) + "s";
+
+                particle.style.animationDelay =
+                    Math.random() * 8 + "s";
+
+                container.appendChild(particle);
+
+            }
+
+        }
+
+        createParticles();
+
     </script>
+
 </body>
+
 </html>
