@@ -1,2 +1,2 @@
 # Dussehra-Prank
-My Dussehra prank website.
+My prank website.
